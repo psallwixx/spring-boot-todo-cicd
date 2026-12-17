@@ -60,3 +60,5 @@ Integrating OAuth2.0 for Authentication and Authorization was one of the challen
 - Apache Maven
 - MySQL
 - AWS Elastic Beanstalk, EC2 & RDS for deployment
+
+# CI/CD test check: 2026-12-17
