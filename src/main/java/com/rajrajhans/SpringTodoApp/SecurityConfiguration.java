@@ -62,6 +62,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
                     .antMatchers("/users/**").hasAnyRole("USER", "ADMIN")
                     .antMatchers("/authenticate").permitAll()
                     .antMatchers("/") .permitAll()
+                    .antMatchers("/actuator/health/**", "/actuator/info", "/actuator/prometheus").permitAll()
                     .anyRequest()
                         .authenticated()
                     .and()
