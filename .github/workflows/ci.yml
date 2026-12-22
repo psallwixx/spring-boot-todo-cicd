@@ -58,3 +58,24 @@ jobs:
             --title "Build ${{ github.run_number }} (${GITHUB_SHA::7})" \
             --notes "Artifact built and tested by GitHub Actions run ${{ github.run_id }}" \
             --latest
+
+  deploy:
+    needs: release
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: [self-hosted, linux, ansible-control]
+    concurrency:
+      group: deploy-stand
+      cancel-in-progress: false
+    env:
+      RELEASE_TAG: build-${{ github.run_number }}
+    steps:
+      - name: Deploy published release with Ansible (site.yml)
+        run: |
+          cd "$HOME/spring-boot-todo-cicd/ansible"
+          ansible-playbook site.yml -e release_tag="$RELEASE_TAG"
+
+      - name: Smoke test through NGINX
+        run: |
+          curl -fsS http://localhost:8082/actuator/health | grep -q '"status":"UP"'
+          docker exec target-node readlink /opt/spring-boot-todo/current.jar | grep -q "app-$RELEASE_TAG.jar"
+          echo "Release $RELEASE_TAG is deployed and healthy"
