@@ -11,4 +11,3 @@ public class SpringTodoAppApplication {
 	}
 
 }
-invalid java syntax
